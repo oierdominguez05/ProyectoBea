@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agencia de Colocación Arangoya · Gestión de Empleo (SEPE 9900000123)</title>
+  <!-- Tailwind CSS para diseño limpio de escritorio y accesibilidad -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter para máxima legibilidad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    /* Enfoque visible para navegación por teclado (Accesibilidad WCAG AA/AAA) */
+    *:focus-visible {
+      outline: 3px solid #f59e0b !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Modo Alto Contraste activable desde la cabecera */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast aside,
+    body.high-contrast header,
+    body.high-contrast main,
+    body.high-contrast .card-surface,
+    body.high-contrast table,
+    body.high-contrast thead,
+    body.high-contrast tbody tr,
+    body.high-contrast .modal-box {
+      background-color: #0a0a0a !important;
+      color: #ffffff !important;
+      border-color: #fde047 !important;
+    }
+    body.high-contrast .text-slate-500,
+    body.high-contrast .text-slate-600,
+    body.high-contrast .text-slate-700,
+    body.high-contrast .text-slate-800,
+    body.high-contrast .text-slate-900 {
+      color: #ffffff !important;
+    }
+    body.high-contrast .bg-slate-50,
+    body.high-contrast .bg-slate-100,
+    body.high-contrast .bg-blue-50,
+    body.high-contrast .bg-emerald-50,
+    body.high-contrast .bg-amber-50,
+    body.high-contrast .bg-rose-50 {
+      background-color: #171717 !important;
+      color: #fde047 !important;
+      border-color: #fde047 !important;
+    }
+    body.high-contrast input,
+    body.high-contrast select,
+    body.high-contrast textarea {
+      background-color: #000000 !important;
+      color: #fde047 !important;
+      border: 2px solid #fde047 !important;
+    }
+    body.high-contrast button.btn-primary {
+      background-color: #fde047 !important;
+      color: #000000 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Estilos específicos para exportación limpia a PDF mediante impresión */
+    @media print {
+      aside, header, .no-print {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-blue-700 selection:text-white">
+
+  <!-- Enlace de salto rápido para lectores de pantalla y teclado -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-blue-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">
+    Saltar al contenido principal
+  </a>
+
+  <!-- Región aria-live para notificaciones accesibles instantáneas -->
+  <div id="live-announcer" aria-live="polite" class="sr-only"></div>
+
+  <!-- Banner de notificación visual flotante -->
+  <div id="toast-banner" role="status" class="hidden fixed bottom-6 right-6 z-50 max-w-md bg-slate-900 text-white px-5 py-4 rounded-xl shadow-2xl border border-slate-700 flex items-start gap-3 transition-all">
+    <span id="toast-icon" class="text-xl" aria-hidden="true">✅</span>
+    <div class="flex-1">
+      <p id="toast-title" class="font-semibold text-sm"></p>
+      <p id="toast-message" class="text-xs text-slate-300 mt-1"></p>
+    </div>
+    <button type="button" onclick="hideToast()" aria-label="Cerrar notificación" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+  </div>
+
+  <!-- Contenedor Principal de Escritorio (PC) -->
+  <div class="min-h-screen flex">
+
+    <!-- BARRA LATERAL IZQUIERDA FIJA -->
+    <aside aria-label="Menú principal de navegación" class="w-72 bg-blue-950 text-white flex flex-col justify-between shrink-0 border-r border-blue-900">
+      <div>
+        <!-- Identidad Institucional -->
+        <div class="p-6 border-b border-blue-900">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow-inner" aria-hidden="true">
+              AR
+            </div>
+            <div>
+              <span class="block font-bold text-base tracking-tight leading-tight">ARANGOYA</span>
+              <span class="block text-xs text-blue-200">Agencia de Colocación</span>
+            </div>
+          </div>
+          <div class="mt-4 bg-blue-900/70 rounded-lg px-3 py-2 border border-blue-800">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300 font-semibold">Nº Oficial SEPE</p>
+            <p class="font-mono text-sm font-bold text-white tracking-wide">9900000123</p>
+          </div>
+        </div>
+
+        <!-- Navegación entre las 6 secciones -->
+        <nav class="p-4 space-y-1.5" aria-label="Secciones de gestión">
+          <button type="button" data-view="dashboard" onclick="switchView('dashboard')" aria-current="page"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium bg-blue-700 text-white shadow-sm transition">
+            <span aria-hidden="true">📊</span>
+            <span>Panel Resumen</span>
+          </button>
+
+          <button type="button" data-view="candidaturas" onclick="switchView('candidaturas')"
+            class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-medium text-blue-100 hover:bg-blue-900/80 transition">
+            <span class="flex items-center gap-3">
+              <span aria-hidden="true">👥</span>
+              <span>Candidaturas (Bolsa)</span>
+            </span>
+            <span class="bg-blue-800 text-blue-100 text-xs px-2 py-0.5 rounded-full font-semibold" id="nav-count-candidatos">6</span>
+          </button>
+
+          <button type="button" data-view="empresas" onclick="switchView('empresas')"
+            class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-medium text-blue-100 hover:bg-blue-900/80 transition">
+            <span class="flex items-center gap-3">
+              <span aria-hidden="true">🏢</span>
+              <span>Empresas y Ofertas</span>
+            </span>
+            <span class="bg-amber-500 text-slate-950 text-xs px-2 py-0.5 rounded-full font-bold" title="1 oferta repetida">!</span>
+          </button>
+
+          <button type="button" data-view="matching" onclick="switchView('matching')"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-blue-100 hover:bg-blue-900/80 transition">
+            <span aria-hidden="true">⚡</span>
+            <span>Matching Automático</span>
+          </button>
+
+          <button type="button" data-view="sepe" onclick="switchView('sepe')"
+            class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-blue-100 hover:bg-blue-900/80 transition">
+            <span aria-hidden="true">📄</span>
+            <span>SEPE e Informes</span>
+          </button>
+
+          <div class="pt-3 mt-3 border-t border-blue-900">
+            <p class="px-4 pb-2 text-[11px] uppercase tracking-wider text-blue-300 font-semibold">Fase 4 · Exterior</p>
+            <button type="button" data-view="portal" onclick="switchView('portal')"
+              class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-blue-100 hover:bg-blue-900/80 transition">
+              <span aria-hidden="true">🌐</span>
+              <span>Vista Portal Público</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Pie de barra lateral: Multiusuario activo -->
+      <div class="p-4 border-t border-blue-900 bg-blue-950/80">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm" aria-hidden="true">B</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold truncate">Bea (Gestora Empleo)</p>
+            <p class="text-xs text-emerald-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Sesión multiusuario activa
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DERECHA: CABECERA + CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- CABECERA SUPERIOR Y CONTROLES DE ACCESIBILIDAD -->
+      <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 tracking-tight">
+            Agencia de Colocación Arangoya · Gestión de Empleo
+          </h1>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Usuario activo: <strong class="text-slate-800">Bea (Gestora de Empleo)</strong> <span class="mx-1.5">|</span> Código SEPE: <strong class="font-mono text-blue-800">9900000123</strong> <span class="mx-1.5">|</span> Entorno Escritorio (PC)
+          </p>
+        </div>
+
+        <!-- Barra de herramientas rápidas de accesibilidad, notificaciones y manual -->
+        <div class="flex items-center gap-2.5 no-print" role="toolbar" aria-label="Herramientas de accesibilidad y ayuda">
+          <button type="button" id="btn-contrast" onclick="toggleHighContrast()" aria-pressed="false"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex items-center gap-2 transition"
+            title="Activar o desactivar modo de alto contraste para personas con baja visión">
+            <span aria-hidden="true">🌓</span>
+            <span>Alto Contraste</span>
+          </button>
+
+          <button type="button" id="btn-font-size" onclick="cycleFontSize()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex items-center gap-2 transition"
+            title="Aumentar el tamaño de letra de toda la aplicación">
+            <span aria-hidden="true">🔍</span>
+            <span id="font-size-label">Texto: 100%</span>
+          </button>
+
+          <!-- Campana de Avisos de cambios en el sistema -->
+          <div class="relative">
+            <button type="button" id="btn-notifications" onclick="toggleNotificationsPanel()" aria-expanded="false" aria-controls="notifications-popover"
+              class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-900 flex items-center gap-2 transition"
+              title="Ver avisos de cambios recientes en los campos del sistema">
+              <span aria-hidden="true">🔔</span>
+              <span>Avisos</span>
+              <span class="bg-amber-600 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">2</span>
+            </button>
+
+            <!-- Popover de notificaciones -->
+            <div id="notifications-popover" role="region" aria-label="Avisos de cambios en el sistema"
+              class="hidden absolute right-0 mt-2 w-96 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-40">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <h2 class="text-sm font-bold text-slate-900">Cambios recientes en la plataforma</h2>
+                <button type="button" onclick="toggleNotificationsPanel()" aria-label="Cerrar avisos" class="text-slate-400 hover:text-slate-700 text-sm p-1">✕</button>
+              </div>
+              <ul class="mt-3 space-y-3 text-xs">
+                <li class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                  <p class="font-bold text-blue-900">Actualización en el campo "Nivel de Idiomas"</p>
+                  <p class="text-slate-700 mt-1">Se ha añadido el filtro directo por certificación oficial (B1, B2, C1) en Candidaturas y Matching Automático.</p>
+                  <span class="block text-[11px] text-blue-700 mt-1.5 font-medium">Hoy, 09:15 · Cambio de campo</span>
+                </li>
+                <li class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                  <p class="font-bold text-amber-900">Control automático de ofertas repetidas activo</p>
+                  <p class="text-slate-700 mt-1">El sistema ahora avisa con las fechas exactas si una empresa vuelve a enviar una oferta ya registrada.</p>
+                  <span class="block text-[11px] text-amber-800 mt-1.5 font-medium">Ayer · Mejora operativa</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" onclick="openManualModal()"
+            class="btn-primary px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition"
+            title="Abrir el manual completo paso a paso de toda la web">
+            <span aria-hidden="true">📘</span>
+            <span>Manual de Usuario</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+      <main id="main-content" class="flex-1 p-8 max-w-[1440px] w-full mx-auto">
+
+        <!-- ============================================================== -->
+        <!-- VISTA 1: PANEL RESUMEN (DASHBOARD)                             -->
+        <!-- ============================================================== -->
+        <section id="view-dashboard" aria-labelledby="heading-dashboard" class="space-y-8">
+          <div class="flex items-end justify-between">
+            <div>
+              <h2 id="heading-dashboard" class="text-2xl font-bold text-slate-900">Resumen de actividad desde tu último acceso</h2>
+              <p class="text-sm text-slate-600 mt-1">Todo lo que necesitas gestionar hoy en la bolsa de empleo de Arangoya, en un solo vistazo.</p>
+            </div>
+            <span class="text-xs font-medium bg-white border border-slate-200 px-3.5 py-2 rounded-xl text-slate-600">
+              📅 Viernes, 11 de diciembre de 2026
+            </span>
+          </div>
+
+          <!-- 4 Tarjetas de Resumen Rápido al entrar -->
+          <div class="grid grid-cols-4 gap-5">
+            <div class="card-surface bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Bolsa Empleo</span>
+                <span class="text-2xl" aria-hidden="true">🎓</span>
+              </div>
+              <div class="mt-4">
+                <p class="text-3xl font-bold text-slate-900">20</p>
+                <p class="text-sm font-medium text-slate-700 mt-1">Nuevas personas inscritas</p>
+                <p class="text-xs text-slate-500 mt-0.5">Con correo personal verificado</p>
+              </div>
+              <button type="button" onclick="switchView('candidaturas')" class="mt-4 text-left text-xs font-semibold text-blue-700 hover:underline">
+                Ver nuevas inscripciones →
+              </button>
+            </div>
+
+            <div class="card-surface bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Empresas</span>
+                <span class="text-2xl" aria-hidden="true">💼</span>
+              </div>
+              <div class="mt-4">
+                <p class="text-3xl font-bold text-slate-900">4</p>
+                <p class="text-sm font-medium text-slate-700 mt-1">Nuevas ofertas pendientes</p>
+                <p class="text-xs text-slate-500 mt-0.5">Listas para cruzar perfiles</p>
+              </div>
+              <button type="button" onclick="switchView('empresas')" class="mt-4 text-left text-xs font-semibold text-emerald-700 hover:underline">
+                Revisar ofertas nuevas →
+              </button>
+            </div>
+
+            <div class="card-surface bg-amber-50/70 rounded-2xl p-5 border border-amber-300 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-200/80 px-2.5 py-1 rounded-lg">Control Duplicados</span>
+                <span class="text-2xl" aria-hidden="true">⚠️</span>
+              </div>
+              <div class="mt-4">
+                <p class="text-3xl font-bold text-amber-950">1</p>
+                <p class="text-sm font-semibold text-amber-900 mt-1">Oferta repetida detectada</p>
+                <p class="text-xs text-amber-800 mt-0.5">Recibida el 14/10 y 03/11/2026</p>
+              </div>
+              <button type="button" onclick="switchView('empresas')" class="mt-4 text-left text-xs font-bold text-amber-900 hover:underline">
+                Comprobar historial →
+              </button>
+            </div>
+
+            <div class="card-surface bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Justificación SEPE</span>
+                <span class="text-2xl" aria-hidden="true">📤</span>
+              </div>
+              <div class="mt-4">
+                <p class="text-3xl font-bold text-slate-900">Hoy</p>
+                <p class="text-sm font-medium text-slate-700 mt-1">XML diario SEPE pendiente</p>
+                <p class="text-xs text-slate-500 mt-0.5">6 actuaciones registradas hoy</p>
+              </div>
+              <button type="button" onclick="switchView('sepe')" class="mt-4 text-left text-xs font-semibold text-indigo-700 hover:underline">
+                Generar y descargar XML →
+              </button>
+            </div>
+          </div>
+
+          <!-- Accesos directos en 1 clic -->
+          <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900">Acciones rápidas (1 clic)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Atajos directos para evitar navegar por múltiples pantallas.</p>
+            <div class="grid grid-cols-3 gap-4 mt-4">
+              <button type="button" onclick="switchView('sepe'); downloadSepeXml('diario');"
+                class="btn-primary flex items-center gap-3.5 p-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-left transition shadow-sm">
+                <span class="text-2xl" aria-hidden="true">📥</span>
+                <div>
+                  <span class="block font-bold text-sm">Generar XML Diario SEPE</span>
+                  <span class="block text-xs text-blue-200 mt-0.5">Descarga inmediata para sede telemática</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="switchView('matching')"
+                class="flex items-center gap-3.5 p-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-left transition shadow-sm">
+                <span class="text-2xl" aria-hidden="true">⚡</span>
+                <div>
+                  <span class="block font-bold text-sm">Lanzar Matching Automático</span>
+                  <span class="block text-xs text-emerald-100 mt-0.5">Cruzar inglés B2 + coche y enviar oferta</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="switchView('candidaturas'); openAddDegreeModal();"
+                class="flex items-center gap-3.5 p-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-left transition shadow-sm">
+                <span class="text-2xl" aria-hidden="true">➕</span>
+                <div>
+                  <span class="block font-bold text-sm">Añadir Nuevo Grado / Ciclo</span>
+                  <span class="block text-xs text-slate-300 mt-0.5">Incorporar nuevas titulaciones oficiales</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjetas KPI con Ayuda Contextual (?) -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Indicadores Clave de Rendimiento (KPIs)</h3>
+                <p class="text-xs text-slate-600">Pulsa el botón <strong class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">?</strong> junto a cada indicador para ver qué mide y cómo se calcula.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+              <!-- KPI 1 -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-800">Tasa de Inserción Laboral</span>
+                  <button type="button" onclick="toggleKpiHelp('kpi-help-1')" aria-expanded="false" aria-controls="kpi-help-1"
+                    class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-sm flex items-center justify-center transition"
+                    title="Explicación de Tasa de Inserción Laboral">
+                    ?
+                  </button>
+                </div>
+                <div class="mt-3 flex items-baseline gap-3">
+                  <span class="text-4xl font-bold text-emerald-700">68%</span>
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">+6% vs trimestre anterior</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full mt-4 overflow-hidden" aria-hidden="true">
+                  <div class="bg-emerald-600 h-full rounded-full" style="width: 68%"></div>
+                </div>
+                <!-- Panel de explicación contextual -->
+                <div id="kpi-help-1" class="hidden mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-800 leading-relaxed">
+                  <p class="font-bold text-blue-950 mb-1">¿Qué mide este indicador?</p>
+                  Representa el porcentaje de personas inscritas en la bolsa de Arangoya que han firmado un contrato laboral a través de nuestra intermediación respecto al total de personas atendidas en el periodo.
+                </div>
+              </div>
+
+              <!-- KPI 2 -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-800">Personas Activas en Bolsa</span>
+                  <button type="button" onclick="toggleKpiHelp('kpi-help-2')" aria-expanded="false" aria-controls="kpi-help-2"
+                    class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-sm flex items-center justify-center transition"
+                    title="Explicación de Personas Activas en Bolsa">
+                    ?
+                  </button>
+                </div>
+                <div class="mt-3 flex items-baseline gap-3">
+                  <span class="text-4xl font-bold text-blue-800">142</span>
+                  <span class="text-xs font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-md">100% con email personal</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-4">Alumnado y exalumnado disponible actualmente para recibir ofertas.</p>
+                <!-- Panel de explicación contextual -->
+                <div id="kpi-help-2" class="hidden mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-800 leading-relaxed">
+                  <p class="font-bold text-blue-950 mb-1">¿Qué mide este indicador?</p>
+                  Número total de personas dadas de alta en la Agencia de Colocación en situación de búsqueda activa de empleo y con su ficha y correo electrónico personal activos para recibir ofertas automáticas.
+                </div>
+              </div>
+
+              <!-- KPI 3 -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-800">Continuidad Formativa</span>
+                  <button type="button" onclick="toggleKpiHelp('kpi-help-3')" aria-expanded="false" aria-controls="kpi-help-3"
+                    class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-sm flex items-center justify-center transition"
+                    title="Explicación de Continuidad Formativa">
+                    ?
+                  </button>
+                </div>
+                <div class="mt-3 flex items-baseline gap-3">
+                  <span class="text-4xl font-bold text-indigo-700">34</span>
+                  <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">Cursando otro ciclo/curso</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-4">Personas que continúan ampliando estudios en el centro.</p>
+                <!-- Panel de explicación contextual -->
+                <div id="kpi-help-3" class="hidden mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-800 leading-relaxed">
+                  <p class="font-bold text-blue-950 mb-1">¿Qué mide este indicador?</p>
+                  Contabiliza cuántas personas egresadas han decidido seguir formándose (otro Ciclo Superior, especialización o certificados) antes de incorporarse a jornada completa. Este dato se exporta directamente al informe estadístico PDF.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 2: CANDIDATURAS (BOLSA DE EMPLEO + VISOR CV INTEGRADO)   -->
+        <!-- ============================================================== -->
+        <section id="view-candidaturas" aria-labelledby="heading-candidaturas" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="heading-candidaturas" class="text-2xl font-bold text-slate-900">Candidaturas · Bolsa de Empleo</h2>
+              <p class="text-sm text-slate-600 mt-1">Consulta perfiles, filtra al instante y abre su ficha junto con su CV integrado sin salir de la ventana.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="openAddDegreeModal()"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                <span aria-hidden="true">🎓</span>
+                <span>+ Añadir nuevo grado/ciclo</span>
+              </button>
+              <button type="button" onclick="switchView('portal')"
+                class="btn-primary px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                <span aria-hidden="true">➕</span>
+                <span>Simular alta de persona candidata</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de Filtros Instantáneos -->
+          <div class="card-surface bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="grid grid-cols-12 gap-4 items-end">
+              <div class="col-span-3">
+                <label for="filter-search" class="block text-xs font-bold text-slate-700 mb-1.5">Buscar por nombre o DNI/NIE</label>
+                <input id="filter-search" type="text" oninput="renderCandidatesTable()" placeholder="Ej. Ane, 78945612A..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-blue-600" />
+              </div>
+
+              <div class="col-span-3">
+                <label for="filter-degree" class="block text-xs font-bold text-slate-700 mb-1.5">Ciclo / Grado formativo</label>
+                <select id="filter-degree" onchange="renderCandidatesTable()"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Todos los estudios</option>
+                </select>
+              </div>
+
+              <div class="col-span-2">
+                <label for="filter-status" class="block text-xs font-bold text-slate-700 mb-1.5">Situación laboral</label>
+                <select id="filter-status" onchange="renderCandidatesTable()"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Todas</option>
+                  <option value="En búsqueda">En búsqueda activa</option>
+                  <option value="Trabajando">Trabajando</option>
+                  <option value="Formándose">Siguiendo formación</option>
+                </select>
+              </div>
+
+              <div class="col-span-2">
+                <label for="filter-language" class="block text-xs font-bold text-slate-700 mb-1.5">Idioma requerido</label>
+                <select id="filter-language" onchange="renderCandidatesTable()"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Cualquier idioma</option>
+                  <option value="Inglés B2">Inglés B2 o superior</option>
+                  <option value="Inglés C1">Inglés C1</option>
+                  <option value="Euskera B2">Euskera B2 / C1</option>
+                </select>
+              </div>
+
+              <div class="col-span-2 flex flex-col justify-between h-full">
+                <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-bold text-slate-800 select-none">
+                  <input id="filter-car" type="checkbox" onchange="renderCandidatesTable()" class="w-4 h-4 rounded text-blue-700" />
+                  <span>🚗 Con coche propio</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla accesible de Candidaturas -->
+          <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-600" id="candidates-result-count">Mostrando 6 personas candidatas</p>
+              <span class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg font-medium">
+                ✓ Correos personales independientes de @arangoya
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/70 text-[11px] uppercase tracking-wider text-slate-600 font-bold">
+                    <th scope="col" class="py-3.5 px-5">Persona Candidata</th>
+                    <th scope="col" class="py-3.5 px-4">DNI / NIE</th>
+                    <th scope="col" class="py-3.5 px-4">Estudios / Ciclo</th>
+                    <th scope="col" class="py-3.5 px-4">Situación</th>
+                    <th scope="col" class="py-3.5 px-4">Correo Personal</th>
+                    <th scope="col" class="py-3.5 px-4">Localidad</th>
+                    <th scope="col" class="py-3.5 px-4">Coche</th>
+                    <th scope="col" class="py-3.5 px-4">Idiomas</th>
+                    <th scope="col" class="py-3.5 px-5 text-right">Ficha y CV</th>
+                  </tr>
+                </thead>
+                <tbody id="candidates-tbody" class="divide-y divide-slate-200 text-sm">
+                  <!-- Rellenado dinámicamente con JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 3: EMPRESAS Y OFERTAS (HISTÓRICO Y CONTROL DUPLICADOS)   -->
+        <!-- ============================================================== -->
+        <section id="view-empresas" aria-labelledby="heading-empresas" class="hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="heading-empresas" class="text-2xl font-bold text-slate-900">Empresas Colaboradoras y Ofertas de Empleo</h2>
+              <p class="text-sm text-slate-600 mt-1">Histórico permanente de contrataciones por empresa y detección automática de ofertas repetidas.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6">
+            <!-- Columna Izquierda: Listado de Ofertas con Alerta de Duplicado -->
+            <div class="col-span-8 space-y-5">
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-base font-bold text-slate-900">Ofertas recibidas y clasificadas</h3>
+                  <span class="text-xs font-semibold text-slate-500">Ordenadas por fecha de recepción</span>
+                </div>
+
+                <div id="offers-list" class="space-y-4">
+                  <!-- Rellenado dinámicamente con JS -->
+                </div>
+              </div>
+
+              <!-- Histórico de Trabajadores por Empresa -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900">Histórico de personas contratadas por empresa</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Registro histórico protegido para evitar pérdida de datos entre cursos académicos.</p>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-slate-900">Logística Bilbao S.L.</span>
+                      <span class="text-xs font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full">4 contrataciones</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">Últimas inserciones: <strong>Unai Etxebarria</strong> (Sept 2026), <strong>Leire Gómez</strong> (Jun 2026).</p>
+                  </div>
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-slate-900">Asesoría Nervión & Asociados</span>
+                      <span class="text-xs font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full">7 contrataciones</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">Últimas inserciones: <strong>Mikel Aguirre</strong> (Oct 2026), <strong>Nerea Ruiz</strong> (May 2026).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Registrar Nueva Oferta con Detector de Repetición en Tiempo Real -->
+            <div class="col-span-4">
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm sticky top-24">
+                <h3 class="text-base font-bold text-slate-900">Registrar nueva oferta recibida</h3>
+                <p class="text-xs text-slate-500 mt-1">El sistema comprobará automáticamente si esta oferta ya se recibió anteriormente.</p>
+
+                <!-- Alerta dinámica si escribe una oferta repetida -->
+                <div id="duplicate-live-warning" role="alert" class="hidden mt-4 p-3.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-xs text-rose-950">
+                  <p class="font-bold flex items-center gap-1.5">⚠️ ¡Oferta repetida detectada!</p>
+                  <p id="duplicate-live-text" class="mt-1 leading-relaxed"></p>
+                </div>
+
+                <form onsubmit="handleNewOfferSubmit(event)" class="mt-4 space-y-3.5">
+                  <div>
+                    <label for="offer-company" class="block text-xs font-bold text-slate-700 mb-1">Empresa solicitante</label>
+                    <input id="offer-company" type="text" required oninput="checkLiveOfferDuplicate()" placeholder="Ej. Logística Bilbao S.L."
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+
+                  <div>
+                    <label for="offer-title" class="block text-xs font-bold text-slate-700 mb-1">Puesto de trabajo</label>
+                    <input id="offer-title" type="text" required oninput="checkLiveOfferDuplicate()" placeholder="Ej. Técnico/a Soporte y Gestión"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+
+                  <div>
+                    <label for="offer-degree" class="block text-xs font-bold text-slate-700 mb-1">Ciclo formativo asociado</label>
+                    <select id="offer-degree" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="offer-lang" class="block text-xs font-bold text-slate-700 mb-1">Idioma</label>
+                      <select id="offer-lang" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Inglés B2">Inglés B2</option>
+                        <option value="Euskera B2">Euskera B2</option>
+                        <option value="Sin requisito">Sin requisito</option>
+                      </select>
+                    </div>
+                    <div class="flex items-end">
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 w-full cursor-pointer">
+                        <input id="offer-car" type="checkbox" class="w-4 h-4 rounded" />
+                        <span>Requiere coche</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="offer-notes" class="block text-xs font-bold text-slate-700 mb-1">Anotaciones de llamada con empresa</label>
+                    <textarea id="offer-notes" rows="2" placeholder="Horario, salario, contacto RRHH..."
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                  </div>
+
+                  <button type="submit" class="btn-primary w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold shadow-sm transition">
+                    Guardar oferta en el sistema
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 4: MATCHING AUTOMÁTICO (FASE 3)                          -->
+        <!-- ============================================================== -->
+        <section id="view-matching" aria-labelledby="heading-matching" class="hidden space-y-6">
+          <div>
+            <h2 id="heading-matching" class="text-2xl font-bold text-slate-900">Matching Automático y Envío Directo (Fase 3)</h2>
+            <p class="text-sm text-slate-600 mt-1">Selecciona una oferta, cruza automáticamente los requisitos (idiomas, coche, titulación) y envía la oferta por correo personal en 1 clic.</p>
+          </div>
+
+          <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="grid grid-cols-12 gap-5 items-end">
+              <div class="col-span-8">
+                <label for="matching-offer-select" class="block text-xs font-bold text-slate-700 mb-1.5">1. Selecciona la oferta activa a cubrir</label>
+                <select id="matching-offer-select" onchange="runSmartMatching()"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+                  <option value="offer1">Técnico/a Soporte y Gestión — Logística Bilbao S.L. (Req: Ciclo Superior · Inglés B2 · Coche propio)</option>
+                  <option value="offer2">Administrativo/a Contable — Asesoría Nervión (Req: Administración y Finanzas · Euskera B2)</option>
+                  <option value="offer3">Desarrollador/a Web Junior — Bizkaia Tech Solutions (Req: Desarrollo de Aplicaciones Web · Inglés B2)</option>
+                </select>
+              </div>
+              <div class="col-span-4">
+                <button type="button" onclick="runSmartMatching()"
+                  class="btn-primary w-full py-3 px-5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                  <span aria-hidden="true">⚡</span>
+                  <span>2. Ejecutar Cruce Inteligente</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Criterios aplicados visibles -->
+            <div id="matching-criteria-bar" class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-3 flex-wrap text-xs">
+              <span class="font-bold text-slate-600">Criterios activos del cruce:</span>
+              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 font-semibold">Situación: En búsqueda activa</span>
+              <span id="crit-degree" class="px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 font-semibold">Titulación afín</span>
+              <span id="crit-lang" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold">Inglés B2</span>
+              <span id="crit-car" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold">Coche propio: Sí</span>
+            </div>
+          </div>
+
+          <!-- Resultados del Matching -->
+          <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900" id="matching-results-title">Perfiles compatibles encontrados</h3>
+                <p class="text-xs text-slate-500">Solo se muestran personas candidatas en búsqueda activa que cumplen el 100% de los filtros seleccionados.</p>
+              </div>
+
+              <button type="button" id="btn-send-mass-offer" onclick="sendAutomatedOfferEmails()"
+                class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                <span aria-hidden="true">✉️</span>
+                <span>3. Enviar oferta automáticamente por correo personal</span>
+              </button>
+            </div>
+
+            <div id="matching-results-grid" class="grid grid-cols-2 gap-4">
+              <!-- Tarjetas generadas dinámicamente -->
+            </div>
+
+            <!-- Confirmación accesible del envío automático -->
+            <div id="matching-confirmation" role="status" aria-live="polite" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-sm">
+              <p class="font-bold">✅ Envío automático completado y registrado para el SEPE</p>
+              <p id="matching-confirmation-detail" class="text-xs mt-1"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 5: SEPE E INFORMES (XML, WORD Y PDF)                     -->
+        <!-- ============================================================== -->
+        <section id="view-sepe" aria-labelledby="heading-sepe" class="hidden space-y-6">
+          <div>
+            <h2 id="heading-sepe" class="text-2xl font-bold text-slate-900">Justificación SEPE, XML Telemático e Informes</h2>
+            <p class="text-sm text-slate-600 mt-1">Generación automática del fichero XML (diario y mensual), memoria resumen en Word y estadísticas en PDF.</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6">
+            <!-- Generador XML SEPE -->
+            <div class="col-span-7 card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md">Sede Telemática SEPE</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Generador de Archivo XML Oficial</h3>
+                  </div>
+                  <div class="flex rounded-xl border border-slate-300 p-1 bg-slate-50 text-xs font-bold">
+                    <button type="button" id="xml-tab-diario" onclick="setXmlPeriod('diario')" class="px-3 py-1.5 rounded-lg bg-blue-800 text-white">XML Diario</button>
+                    <button type="button" id="xml-tab-mensual" onclick="setXmlPeriod('mensual')" class="px-3 py-1.5 rounded-lg text-slate-700">XML Mensual</button>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 mt-2">
+                  Incluye automáticamente el código de agencia <strong class="font-mono">9900000123</strong>, altas de personas candidatas y actuaciones de intermediación sin volver a teclear ningún dato.
+                </p>
+
+                <!-- Vista previa en vivo del código XML -->
+                <div class="mt-4">
+                  <label for="xml-preview-box" class="block text-xs font-bold text-slate-700 mb-1.5">Vista previa del fichero XML estructurado:</label>
+                  <pre id="xml-preview-box" tabindex="0" class="bg-slate-900 text-emerald-300 font-mono text-xs p-4 rounded-xl overflow-x-auto max-h-72 leading-relaxed border border-slate-700"></pre>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button type="button" onclick="downloadSepeXml()"
+                  class="btn-primary flex-1 py-3 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                  <span aria-hidden="true">⬇️</span>
+                  <span id="btn-download-xml-label">Descargar archivo XML Diario (.xml)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Memoria Word + Estadísticas PDF -->
+            <div class="col-span-5 space-y-6">
+              <!-- Memoria Resumen en Word -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-md">Documentación Administrativa</span>
+                <h3 class="text-base font-bold text-slate-900 mt-2">Memoria Resumen en Word</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Genera el documento resumen con el balance de actividad de la agencia de colocación listo para enviar o archivar.
+                </p>
+                <button type="button" onclick="downloadWordSummary()"
+                  class="mt-4 w-full py-3 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                  <span aria-hidden="true">📝</span>
+                  <span>Descargar Memoria en Word (.doc)</span>
+                </button>
+              </div>
+
+              <!-- Estadísticas Mensuales / Anuales en PDF -->
+              <div class="card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">Estadísticas de Inserción</h3>
+                    <p class="text-xs text-slate-500">Resumen cuantitativo para dirección y SEPE</p>
+                  </div>
+                  <select id="stats-period-select" onchange="updateStatsChart()" aria-label="Seleccionar periodo de estadísticas"
+                    class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <option value="mensual">Periodo Mensual</option>
+                    <option value="anual">Periodo Anual (2026)</option>
+                  </select>
+                </div>
+
+                <!-- Gráfico de barras accesible en CSS -->
+                <div class="space-y-3 pt-1">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Personas que han encontrado trabajo</span>
+                      <span id="stat-val-trabajo" class="text-emerald-700">28 personas</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                      <div id="stat-bar-trabajo" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 65%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Permanecen activas en bolsa de empleo</span>
+                      <span id="stat-val-bolsa" class="text-blue-700">142 personas</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                      <div id="stat-bar-bolsa" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 85%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Se han seguido formando</span>
+                      <span id="stat-val-formacion" class="text-indigo-700">34 personas</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                      <div id="stat-bar-formacion" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 45%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" onclick="exportStatsPdf()"
+                  class="w-full py-3 px-4 rounded-xl border-2 border-slate-800 hover:bg-slate-900 hover:text-white text-slate-900 text-sm font-bold flex items-center justify-center gap-2 transition">
+                  <span aria-hidden="true">📊</span>
+                  <span>Exportar Informe Estadístico PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 6: PORTAL PÚBLICO ALUMNADO (FASE 4 - WEB ARANGOYA)       -->
+        <!-- ============================================================== -->
+        <section id="view-portal" aria-labelledby="heading-portal" class="hidden space-y-6">
+          <div class="bg-blue-900 text-white rounded-2xl p-6 flex items-center justify-between shadow-sm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-blue-700 px-3 py-1 rounded-full">Vista Previa Fase 4 · Web de Arangoya</span>
+              <h2 id="heading-portal" class="text-2xl font-bold mt-2">Portal de Empleo para Alumnado y Exalumnado</h2>
+              <p class="text-sm text-blue-100 mt-1">Espacio público donde las personas interesadas (tras contactar previamente con Bea) se inscriben con su correo personal y consultan ofertas.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6">
+            <!-- Formulario de Autoinscripción en la Bolsa -->
+            <div class="col-span-6 card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <h3 class="text-lg font-bold text-slate-900">Inscripción voluntaria en la Bolsa de Empleo</h3>
+              <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                <strong>Importante:</strong> Recuerda haber contactado previamente con Bea. Utiliza tu <strong>correo electrónico personal</strong> (no el correo <code>@arangoya</code>, ya que se desactiva al terminar los estudios).
+              </div>
+
+              <form onsubmit="handlePublicRegistration(event)" class="mt-4 space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="pub-name" class="block text-xs font-bold text-slate-700 mb-1">Nombre y apellidos *</label>
+                    <input id="pub-name" type="text" required placeholder="Ej. Irati Mendizabal"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label for="pub-dni" class="block text-xs font-bold text-slate-700 mb-1">DNI / NIE *</label>
+                    <input id="pub-dni" type="text" required placeholder="Ej. 16098765K"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="pub-email" class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico personal *</label>
+                    <input id="pub-email" type="email" required placeholder="irati.mendi@gmail.com"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label for="pub-phone" class="block text-xs font-bold text-slate-700 mb-1">Teléfono móvil *</label>
+                    <input id="pub-phone" type="tel" required placeholder="688 123 456"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="pub-degree" class="block text-xs font-bold text-slate-700 mb-1">Formación / Estudios cursados *</label>
+                    <select id="pub-degree" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                  </div>
+                  <div>
+                    <label for="pub-status" class="block text-xs font-bold text-slate-700 mb-1">Situación actual *</label>
+                    <select id="pub-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                      <option value="En búsqueda">En búsqueda activa de empleo</option>
+                      <option value="Trabajando">Trabajando actualmente</option>
+                      <option value="Formándose">Siguiendo formación</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 items-end">
+                  <div>
+                    <label for="pub-city" class="block text-xs font-bold text-slate-700 mb-1">Dónde vives (Localidad) *</label>
+                    <input id="pub-city" type="text" required placeholder="Ej. Bilbao / Getxo"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label for="pub-lang" class="block text-xs font-bold text-slate-700 mb-1">Idiomas</label>
+                    <input id="pub-lang" type="text" placeholder="Ej. Inglés B2, Euskera B2"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 w-full cursor-pointer">
+                      <input id="pub-car" type="checkbox" class="w-4 h-4 rounded" />
+                      <span>Tengo coche</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="pub-cv" class="block text-xs font-bold text-slate-700 mb-1">Adjuntar Currículum Vitae (PDF) *</label>
+                  <input id="pub-cv" type="file" accept=".pdf,.doc,.docx"
+                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-800 hover:file:bg-blue-100" />
+                </div>
+
+                <label class="flex items-start gap-2.5 pt-1 text-xs text-slate-700 cursor-pointer">
+                  <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded" />
+                  <span>Confirmo que deseo inscribirme voluntariamente en la bolsa de empleo de la Agencia de Colocación de Arangoya y recibir ofertas acordes a mi perfil.</span>
+                </label>
+
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-bold shadow-sm transition">
+                  Completar inscripción en la bolsa
+                </button>
+              </form>
+            </div>
+
+            <!-- Buscador Público de Ofertas Activas -->
+            <div class="col-span-6 card-surface bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Ofertas de empleo disponibles</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Filtra las vacantes publicadas según lo que has estudiado o tus idiomas.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="portal-filter-degree" class="block text-xs font-bold text-slate-700 mb-1">Filtrar por estudios</label>
+                  <select id="portal-filter-degree" onchange="renderPublicOffers()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                    <option value="">Todos los estudios</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="portal-filter-lang" class="block text-xs font-bold text-slate-700 mb-1">Filtrar por idioma</label>
+                  <select id="portal-filter-lang" onchange="renderPublicOffers()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                    <option value="">Cualquier idioma</option>
+                    <option value="Inglés B2">Inglés B2</option>
+                    <option value="Euskera B2">Euskera B2</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="portal-offers-list" class="space-y-3 pt-1">
+                <!-- Ofertas públicas filtradas -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 1: VISOR INTEGRADO DE FICHA + CV EN 2 COLUMNAS                 -->
+  <!-- ==================================================================== -->
+  <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-6">
+    <div class="modal-box bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Cabecera Modal -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-blue-300 font-bold">Ficha Unificada + Visor Documental Vinculado</span>
+          <h2 id="cv-modal-title" class="text-lg font-bold">Detalle de Persona Candidata y Currículum Vitae</h2>
+        </div>
+        <button type="button" onclick="closeCvModal()" aria-label="Cerrar ventana de ficha y currículum"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold">
+          ✕ Cerrar
+        </button>
+      </div>
+
+      <!-- Cuerpo dividido en 2 columnas -->
+      <div class="flex-1 grid grid-cols-12 overflow-y-auto">
+        <!-- Columna Izquierda: Datos de la persona -->
+        <div class="col-span-5 p-6 border-r border-slate-200 space-y-4 bg-slate-50/70">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600">Datos Registrados</h3>
+            <span id="modal-cand-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-bold text-slate-500 uppercase">Nombre y apellidos</span>
+              <span id="modal-cand-name" class="font-bold text-slate-900"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-[11px] font-bold text-slate-500 uppercase">DNI / NIE</span>
+                <span id="modal-cand-dni" class="font-mono font-semibold text-slate-900"></span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-[11px] font-bold text-slate-500 uppercase">Teléfono móvil</span>
+                <span id="modal-cand-phone" class="font-semibold text-slate-900"></span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-bold text-slate-500 uppercase">Correo electrónico personal</span>
+              <span id="modal-cand-email" class="font-semibold text-blue-800"></span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-bold text-slate-500 uppercase">Formación / Titulación</span>
+              <span id="modal-cand-degree" class="font-semibold text-slate-900"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-[11px] font-bold text-slate-500 uppercase">Localidad</span>
+                <span id="modal-cand-city" class="font-semibold text-slate-900"></span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <span class="block text-[11px] font-bold text-slate-500 uppercase">Vehículo propio</span>
+                <span id="modal-cand-car" class="font-semibold text-slate-900"></span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-bold text-slate-500 uppercase">Idiomas acreditados</span>
+              <span id="modal-cand-lang" class="font-semibold text-slate-900"></span>
+            </div>
+          </div>
+
+          <!-- Simular actualización de archivo CV -->
+          <div class="pt-2 border-t border-slate-200">
+            <label for="modal-upload-cv" class="block text-xs font-bold text-slate-700 mb-1.5">Actualizar archivo CV vinculado:</label>
+            <input id="modal-upload-cv" type="file" accept=".pdf" onchange="simulateCvReplacement(event)"
+              class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-100 file:text-blue-900" />
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Visor Integrado del Currículum Vitae -->
+        <div class="col-span-7 p-6 bg-slate-200/70 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span id="modal-cv-filename" class="text-xs font-mono font-bold bg-white px-3 py-1.5 rounded-lg border border-slate-300 text-slate-800">
+              📄 CV_Vinculado.pdf
+            </span>
+            <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+              ✓ Enlazado automáticamente por nombre
+            </span>
+          </div>
+
+          <!-- Documento CV renderizado directamente en pantalla -->
+          <article class="flex-1 bg-white rounded-xl shadow-md border border-slate-300 p-8 space-y-5 text-slate-800">
+            <div class="border-b-2 border-blue-800 pb-4 flex items-center justify-between">
+              <div>
+                <h4 id="cv-doc-name" class="text-2xl font-bold text-slate-900"></h4>
+                <p id="cv-doc-degree" class="text-sm font-semibold text-blue-800 mt-0.5"></p>
+              </div>
+              <div class="text-right text-xs text-slate-600 space-y-0.5">
+                <p id="cv-doc-city"></p>
+                <p id="cv-doc-phone"></p>
+                <p id="cv-doc-email" class="font-semibold text-slate-900"></p>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">Perfil Profesional</h5>
+              <p id="cv-doc-summary" class="text-xs leading-relaxed text-slate-700"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+              <div>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">Formación Académica</h5>
+                <p id="cv-doc-edu" class="text-xs font-semibold text-slate-900"></p>
+                <p class="text-xs text-slate-500 mt-0.5">Centro Formativo Arangoya · Bilbao</p>
+              </div>
+              <div>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">Idiomas y Movilidad</h5>
+                <p id="cv-doc-lang" class="text-xs font-semibold text-slate-900"></p>
+                <p id="cv-doc-car" class="text-xs text-slate-600 mt-0.5"></p>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">Experiencia y Prácticas en Empresa</h5>
+              <p id="cv-doc-exp" class="text-xs leading-relaxed text-slate-700"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 2: AÑADIR NUEVO GRADO / CICLO FORMATIVO                        -->
+  <!-- ==================================================================== -->
+  <div id="degree-modal" role="dialog" aria-modal="true" aria-labelledby="degree-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-6">
+    <div class="modal-box bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="degree-modal-title" class="text-lg font-bold text-slate-900">Añadir nuevo grado o ciclo formativo</h2>
+        <button type="button" onclick="closeAddDegreeModal()" aria-label="Cerrar ventana" class="text-slate-500 hover:text-slate-900 p-1">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">La nueva titulación estará disponible al instante en los filtros de Candidaturas, Ofertas y Portal Público.</p>
+      <form onsubmit="handleAddNewDegree(event)" class="space-y-4">
+        <div>
+          <label for="new-degree-input" class="block text-xs font-bold text-slate-700 mb-1">Nombre oficial del Ciclo / Grado</label>
+          <input id="new-degree-input" type="text" required placeholder="Ej. Curso Especialización en Ciberseguridad"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAddDegreeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">Cancelar</button>
+          <button type="submit" class="btn-primary px-4 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold">Guardar titulación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL 3: MANUAL DE USUARIO INTEGRADO EN LA WEB                       -->
+  <!-- ==================================================================== -->
+  <div id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-6">
+    <div class="modal-box bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-blue-950 text-white flex items-center justify-between">
+        <div>
+          <span class="text-xs text-blue-300 font-semibold">Guía paso a paso · Agencia de Colocación Arangoya</span>
+          <h2 id="manual-modal-title" class="text-lg font-bold">Manual de Uso de la Plataforma Web</h2>
+        </div>
+        <button type="button" onclick="closeManualModal()" aria-label="Cerrar manual de usuario"
+          class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-xs font-bold">✕ Cerrar</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+          <h3 class="font-bold text-blue-950">1. Panel Resumen e Indicadores (KPIs)</h3>
+          <p class="text-xs mt-1">Al entrar en la web verás un resumen automático con las nuevas personas inscritas, ofertas recibidas y avisos pendientes. Junto a cada indicador KPI encontrarás un botón <strong>(?)</strong> que despliega la explicación de cómo se calcula ese dato.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-slate-900">2. Bolsa de Empleo y Visor Integrado de CV</h3>
+          <p class="text-xs mt-1">En <strong>Candidaturas</strong> puedes filtrar por ciclo formativo, idiomas (ej. Inglés B2) o disponibilidad de coche. Al pulsar <strong>"Ver Ficha y CV"</strong>, el sistema vincula automáticamente el currículum por nombre y lo muestra en pantalla junto a los datos personales.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <h3 class="font-bold text-amber-950">3. Empresas y Control de Ofertas Repetidas</h3>
+          <p class="text-xs mt-1">Al registrar una oferta, la aplicación comprueba si la misma empresa ya envió ese puesto anteriormente y muestra una alerta indicando las fechas exactas de las convocatorias previas. Además, conserva el histórico de personas contratadas por cada empresa.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <h3 class="font-bold text-emerald-950">4. Matching Automático y Envío de Correos</h3>
+          <p class="text-xs mt-1">En <strong>Matching Automático</strong> selecciona una oferta y pulsa <em>"Ejecutar Cruce Inteligente"</em>. El sistema seleccionará a las personas candidatas que cumplan los requisitos y enviará la oferta a sus correos personales (evitando los correos <code>@arangoya</code> que caducan).</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+          <h3 class="font-bold text-indigo-950">5. Descarga de XML del SEPE, Word y Estadísticas PDF</h3>
+          <p class="text-xs mt-1">Desde <strong>SEPE e Informes</strong> puedes descargar con un solo clic el fichero <code>.xml</code> diario o mensual con el código <code>9900000123</code>, la memoria resumen en Word y las estadísticas mensuales/anuales en PDF.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- LÓGICA INTERACTIVA EN JAVASCRIPT                                     -->
+  <!-- ==================================================================== -->
+  <script>
+    // Catálogo inicial de grados/ciclos (ampliable dinámicamente)
+    const degreesList = [
+      "Desarrollo de Aplicaciones Web (DAW)",
+      "Administración y Finanzas",
+      "Integración Social",
+      "Educación Infantil",
+      "Marketing y Publicidad",
+      "Sistemas Microinformáticos y Redes"
+    ];
+
+    // Base de datos simulada de personas candidatas (con correos personales reales)
+    const candidatesData = [
+      {
+        id: 1,
+        name: "Ane Zubizarreta",
+        dni: "78945612A",
+        degree: "Desarrollo de Aplicaciones Web (DAW)",
+        status: "En búsqueda",
+        email: "ane.zubizarreta.dev@gmail.com",
+        phone: "688 412 901",
+        city: "Bilbao",
+        car: true,
+        languages: "Inglés B2, Euskera C1",
+        cvFile: "CV_Ane_Zubizarreta.pdf",
+        summary: "Desarrolladora web full-stack junior con formación en Java, HTML5, CSS3, JavaScript y bases de datos relacionales. Orientada a accesibilidad web.",
+        experience: "Prácticas FCT en consultora tecnológica de Bilbao (400h) desarrollando portales internos y automatización de informes."
+      },
+      {
+        id: 2,
+        name: "Jon Ander Kortazar",
+        dni: "45891234M",
+        degree: "Administración y Finanzas",
+        status: "En búsqueda",
+        email: "jonander.kortazar@outlook.es",
+        phone: "655 789 321",
+        city: "Getxo",
+        car: true,
+        languages: "Inglés B2, Euskera B2",
+        cvFile: "CV_JonAnder_Kortazar.pdf",
+        summary: "Técnico Superior en Administración y Finanzas con dominio de contabilidad, facturación electrónica, gestión fiscal y atención a clientes.",
+        experience: "Auxiliar administrativo en gestoría de Bizkaia durante 6 meses realizando cierres trimestrales."
+      },
+      {
+        id: 3,
+        name: "Maialen Etxebarria",
+        dni: "16087432P",
+        degree: "Integración Social",
+        status: "Trabajando",
+        email: "maialen.etxe99@gmail.com",
+        phone: "619 304 882",
+        city: "Barakaldo",
+        car: false,
+        languages: "Euskera C1, Inglés B1",
+        cvFile: "CV_Maialen_Etxebarria.pdf",
+        summary: "Integradora social con experiencia en dinamización comunitaria, apoyo psicosocial y acompañamiento a colectivos con necesidades especiales.",
+        experience: "Actualmente trabajando en asociación socioeducativa en margen izquierda."
+      },
+      {
+        id: 4,
+        name: "Aitor Salgado",
+        dni: "72543981L",
+        degree: "Sistemas Microinformáticos y Redes",
+        status: "En búsqueda",
+        email: "aitor.salgado.it@gmail.com",
+        phone: "677 901 234",
+        city: "Basauri",
+        car: true,
+        languages: "Inglés B2",
+        cvFile: "CV_Aitor_Salgado.pdf",
+        summary: "Técnico en soporte microinformático, administración de redes locales, atención a usuarios y mantenimiento de equipos.",
+        experience: "Soporte técnico CAU durante 8 meses en empresa industrial del Gran Bilbao."
+      },
+      {
+        id: 5,
+        name: "Nerea Goikoetxea",
+        dni: "30678123R",
+        degree: "Marketing y Publicidad",
+        status: "Formándose",
+        email: "nerea.goiko@gmail.com",
+        phone: "633 512 098",
+        city: "Portugalete",
+        car: false,
+        languages: "Inglés C1, Euskera B2",
+        cvFile: "CV_Nerea_Goikoetxea.pdf",
+        summary: "Técnica superior en Marketing digital, gestión de campañas y comunicación inclusiva. Actualmente ampliando estudios de comercio internacional.",
+        experience: "Prácticas en departamento de comunicación digital en Bilbao."
+      },
+      {
+        id: 6,
+        name: "Iker Larrañaga",
+        dni: "45910283T",
+        degree: "Administración y Finanzas",
+        status: "En búsqueda",
+        email: "iker.larranaga.bilbao@gmail.com",
+        phone: "699 231 445",
+        city: "Durango",
+        car: true,
+        languages: "Inglés B2, Euskera B2",
+        cvFile: "CV_Iker_Larranaga.pdf",
+        summary: "Perfil polivalente en gestión logística y administrativa, control de albaranes, ERP y coordinación con transportistas.",
+        experience: "Administrativo de logística en empresa de distribución en Bizkaia."
+      }
+    ];
+
+    // Base de datos simulada de ofertas (incluyendo detección de repetidas)
+    const offersData = [
+      {
+        id: "offer1",
+        company: "Logística Bilbao S.L.",
+        title: "Técnico/a Soporte y Gestión",
+        degree: "Administración y Finanzas",
+        language: "Inglés B2",
+        car: true,
+        receivedDate: "10/12/2026",
+        duplicateDates: ["14/10/2026", "03/11/2026"],
+        notes: "Contacto: Marta (RRHH). Contrato indefinido, jornada partida en Loiu (imprescindible coche)."
+      },
+      {
+        id: "offer2",
+        company: "Asesoría Nervión & Asociados",
+        title: "Administrativo/a Contable",
+        degree: "Administración y Finanzas",
+        language: "Euskera B2",
+        car: false,
+        receivedDate: "09/12/2026",
+        duplicateDates: [],
+        notes: "Incorporación en enero. Centro de Bilbao junto a metro Abando."
+      },
+      {
+        id: "offer3",
+        company: "Bizkaia Tech Solutions",
+        title: "Desarrollador/a Web Junior",
+        degree: "Desarrollo de Aplicaciones Web (DAW)",
+        language: "Inglés B2",
+        car: false,
+        receivedDate: "08/12/2026",
+        duplicateDates: [],
+        notes: "Proyecto con Java y frontend accesible. Posibilidad de teletrabajo híbrido."
+      }
+    ];
+
+    let currentXmlPeriod = "diario";
+    let fontScaleStep = 0; // 0 = 100%, 1 = 112%, 2 = 125%
+
+    // Inicialización al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+      populateDegreeSelectors();
+      renderCandidatesTable();
+      renderOffersList();
+      renderPublicOffers();
+      runSmartMatching();
+      updateXmlPreview();
+    });
+
+    // Anunciador accesible para lectores de pantalla y notificaciones visuales
+    function announceAndToast(title, message, icon = "✅") {
+      const announcer = document.getElementById("live-announcer");
+      announcer.textContent = `${title}. ${message}`;
+
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-message").textContent = message;
+      banner.classList.remove("hidden");
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 5000);
+    }
+
+    function hideToast() {
+      document.getElementById("toast-banner").classList.add("hidden");
+    }
+
+    // Navegación SPA entre las 6 vistas
+    function switchView(viewName) {
+      const views = ["dashboard", "candidaturas", "empresas", "matching", "sepe", "portal"];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle("hidden", v !== viewName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isActive = btn.dataset.view === viewName;
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+        if (isActive) {
+          btn.classList.add("bg-blue-700", "text-white", "shadow-sm");
+          btn.classList.remove("text-blue-100", "hover:bg-blue-900/80");
+        } else {
+          btn.classList.remove("bg-blue-700", "text-white", "shadow-sm");
+          btn.classList.add("text-blue-100", "hover:bg-blue-900/80");
+        }
+      });
+    }
+
+    // Controles de Accesibilidad (Alto Contraste y Tamaño de Texto)
+    function toggleHighContrast() {
+      const active = document.body.classList.toggle("high-contrast");
+      const btn = document.getElementById("btn-contrast");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      announceAndToast(
+        active ? "Modo Alto Contraste activado" : "Modo Alto Contraste desactivado",
+        "La paleta de colores se ha adaptado para facilitar la lectura.",
+        "🌓"
+      );
+    }
+
+    function cycleFontSize() {
+      fontScaleStep = (fontScaleStep + 1) % 3;
+      const scales = [1, 1.12, 1.24];
+      const labels = ["100%", "112%", "124%"];
+      document.documentElement.style.setProperty("--font-scale", scales[fontScaleStep]);
+      document.getElementById("font-size-label").textContent = `Texto: ${labels[fontScaleStep]}`;
+      announceAndToast(`Tamaño de texto ajustado al ${labels[fontScaleStep]}`, "Toda la interfaz ha escalado proporcionalmente.", "🔍");
+    }
+
+    function toggleNotificationsPanel() {
+      const pop = document.getElementById("notifications-popover");
+      const btn = document.getElementById("btn-notifications");
+      const isHidden = pop.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+    }
+
+    // Desplegable de explicación de KPIs (?)
+    function toggleKpiHelp(id) {
+      const panel = document.getElementById(id);
+      const isHidden = panel.classList.toggle("hidden");
+      const btn = document.querySelector(`[aria-controls="${id}"]`);
+      if (btn) btn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+    }
+
+    // Rellenar todos los selectores de grados/ciclos de la app
+    function populateDegreeSelectors() {
+      const filterSelect = document.getElementById("filter-degree");
+      const offerSelect = document.getElementById("offer-degree");
+      const pubSelect = document.getElementById("pub-degree");
+      const portalFilter = document.getElementById("portal-filter-degree");
+
+      filterSelect.innerHTML = `<option value="">Todos los estudios</option>`;
+      portalFilter.innerHTML = `<option value="">Todos los estudios</option>`;
+      offerSelect.innerHTML = "";
+      pubSelect.innerHTML = "";
+
+      degreesList.forEach(deg => {
+        filterSelect.innerHTML += `<option value="${deg}">${deg}</option>`;
+        offerSelect.innerHTML += `<option value="${deg}">${deg}</option>`;
+        pubSelect.innerHTML += `<option value="${deg}">${deg}</option>`;
+        portalFilter.innerHTML += `<option value="${deg}">${deg}</option>`;
+      });
+    }
+
+    // Modal para añadir nuevo grado/ciclo
+    function openAddDegreeModal() {
+      document.getElementById("degree-modal").classList.remove("hidden");
+      document.getElementById("new-degree-input").focus();
+    }
+    function closeAddDegreeModal() {
+      document.getElementById("degree-modal").classList.add("hidden");
+    }
+    function handleAddNewDegree(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-degree-input");
+      const val = input.value.trim();
+      if (!val) return;
+      degreesList.push(val);
+      populateDegreeSelectors();
+      input.value = "";
+      closeAddDegreeModal();
+      announceAndToast("Nueva titulación añadida", `Se ha incorporado "${val}" a todos los formularios y filtros.`, "🎓");
+    }
+
+    // Renderizado y filtrado de la tabla de Candidaturas
+    function renderCandidatesTable() {
+      const search = document.getElementById("filter-search").value.toLowerCase().trim();
+      const degree = document.getElementById("filter-degree").value;
+      const status = document.getElementById("filter-status").value;
+      const language = document.getElementById("filter-language").value;
+      const requireCar = document.getElementById("filter-car").checked;
+
+      const filtered = candidatesData.filter(c => {
+        const matchSearch = !search || c.name.toLowerCase().includes(search) || c.dni.toLowerCase().includes(search);
+        const matchDegree = !degree || c.degree === degree;
+        const matchStatus = !status || c.status === status;
+        const matchLang = !language || c.languages.includes(language) || (language === "Inglés B2" && c.languages.includes("Inglés C1"));
+        const matchCar = !requireCar || c.car === true;
+        return matchSearch && matchDegree && matchStatus && matchLang && matchCar;
+      });
+
+      document.getElementById("candidates-result-count").textContent =
+        `Mostrando ${filtered.length} de ${candidatesData.length} personas candidatas`;
+      document.getElementById("nav-count-candidatos").textContent = candidatesData.length;
+
+      const tbody = document.getElementById("candidates-tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500 text-sm">No hay personas candidatas que coincidan con los filtros seleccionados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        let statusStyle = "bg-emerald-100 text-emerald-900";
+        if (c.status === "Trabajando") statusStyle = "bg-slate-200 text-slate-800";
+        if (c.status === "Formándose") statusStyle = "bg-indigo-100 text-indigo-900";
+
+        return `
+          <tr class="hover:bg-blue-50/40 transition">
+            <td class="py-3.5 px-5 font-bold text-slate-900">${c.name}</td>
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-700">${c.dni}</td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-800">${c.degree}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${statusStyle}">${c.status}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-blue-800 font-medium">${c.email}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-700">${c.city}</td>
+            <td class="py-3.5 px-4 text-xs font-bold ${c.car ? 'text-emerald-700' : 'text-slate-400'}">
+              ${c.car ? "🚗 Sí" : "No"}
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-700">${c.languages}</td>
+            <td class="py-3.5 px-5 text-right">
+              <button type="button" onclick="openCvModal(${c.id})"
+                class="btn-primary px-3.5 py-1.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold shadow-xs transition">
+                📄 Ver Ficha y CV
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Visor Integrado de Ficha + CV en 2 columnas
+    function openCvModal(candidateId) {
+      const c = candidatesData.find(item => item.id === candidateId);
+      if (!c) return;
+
+      document.getElementById("modal-cand-name").textContent = c.name;
+      document.getElementById("modal-cand-dni").textContent = c.dni;
+      document.getElementById("modal-cand-phone").textContent = c.phone;
+      document.getElementById("modal-cand-email").textContent = c.email;
+      document.getElementById("modal-cand-degree").textContent = c.degree;
+      document.getElementById("modal-cand-city").textContent = c.city;
+      document.getElementById("modal-cand-car").textContent = c.car ? "Sí (Disponibilidad total)" : "No dispone";
+      document.getElementById("modal-cand-lang").textContent = c.languages;
+
+      const badge = document.getElementById("modal-cand-status-badge");
+      badge.textContent = c.status;
+      badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900";
+
+      // Rellenar visor de CV vinculado por nombre
+      document.getElementById("modal-cv-filename").textContent = `📄 ${c.cvFile}`;
+      document.getElementById("cv-doc-name").textContent = c.name;
+      document.getElementById("cv-doc-degree").textContent = c.degree;
+      document.getElementById("cv-doc-city").textContent = `📍 ${c.city} (Bizkaia)`;
+      document.getElementById("cv-doc-phone").textContent = `📞 ${c.phone}`;
+      document.getElementById("cv-doc-email").textContent = `✉️ ${c.email}`;
+      document.getElementById("cv-doc-summary").textContent = c.summary;
+      document.getElementById("cv-doc-edu").textContent = c.degree;
+      document.getElementById("cv-doc-lang").textContent = c.languages;
+      document.getElementById("cv-doc-car").textContent = c.car ? "Permiso de conducir y vehículo propio" : "Transporte público";
+      document.getElementById("cv-doc-exp").textContent = c.experience;
+
+      document.getElementById("cv-modal").classList.remove("hidden");
+    }
+
+    function closeCvModal() {
+      document.getElementById("cv-modal").classList.add("hidden");
+    }
+
+    function simulateCvReplacement(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById("modal-cv-filename").textContent = `📄 ${file.name} (Actualizado)`;
+      announceAndToast("Currículum actualizado", `El archivo "${file.name}" ha quedado vinculado a la ficha.`, "📄");
+    }
+
+    // Renderizado de Ofertas con alerta visual de repetidas
+    function renderOffersList() {
+      const container = document.getElementById("offers-list");
+      container.innerHTML = offersData.map(o => {
+        const isRepeated = o.duplicateDates && o.duplicateDates.length > 0;
+        return `
+          <article class="p-5 rounded-2xl border ${isRepeated ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-2.5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h4 class="font-bold text-base text-slate-900">${o.title}</h4>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900">${o.company}</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  Ciclo: <strong>${o.degree}</strong> · Idioma: <strong>${o.language}</strong> · Coche: <strong>${o.car ? 'Sí' : 'No'}</strong>
+                </p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 shrink-0">Recibida: ${o.receivedDate}</span>
+            </div>
+
+            ${isRepeated ? `
+              <div role="alert" class="p-3 rounded-xl bg-amber-100 border border-amber-400 text-xs text-amber-950 font-semibold flex items-center gap-2">
+                <span>⚠️</span>
+                <span>Oferta repetida: esta empresa ya envió esta oferta anteriormente el <strong>${o.duplicateDates.join(" y el ")}</strong>.</span>
+              </div>
+            ` : ""}
+
+            <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${o.notes}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Detección en tiempo real al escribir nueva oferta
+    function checkLiveOfferDuplicate() {
+      const company = document.getElementById("offer-company").value.toLowerCase().trim();
+      const title = document.getElementById("offer-title").value.toLowerCase().trim();
+      const warningBox = document.getElementById("duplicate-live-warning");
+      const warningText = document.getElementById("duplicate-live-text");
+
+      if (company.length < 4 && title.length < 4) {
+        warningBox.classList.add("hidden");
+        return;
+      }
+
+      const match = offersData.find(o =>
+        (company && o.company.toLowerCase().includes(company)) ||
+        (title && o.title.toLowerCase().includes(title))
+      );
+
+      if (match) {
+        const prevDates = match.duplicateDates.length > 0
+          ? `${match.duplicateDates.join(", ")} y ${match.receivedDate}`
+          : match.receivedDate;
+        warningText.innerHTML = `La empresa <strong>${match.company}</strong> ya envió la oferta <em>"${match.title}"</em> en fecha: <strong>${prevDates}</strong>.`;
+        warningBox.classList.remove("hidden");
+      } else {
+        warningBox.classList.add("hidden");
+      }
+    }
+
+    function handleNewOfferSubmit(e) {
+      e.preventDefault();
+      const company = document.getElementById("offer-company").value.trim();
+      const title = document.getElementById("offer-title").value.trim();
+      const degree = document.getElementById("offer-degree").value;
+      const language = document.getElementById("offer-lang").value;
+      const car = document.getElementById("offer-car").checked;
+      const notes = document.getElementById("offer-notes").value.trim() || "Registrada por Bea desde llamada telefónica.";
+
+      const existing = offersData.find(o =>
+        o.company.toLowerCase() === company.toLowerCase() && o.title.toLowerCase() === title.toLowerCase()
+      );
+
+      offersData.unshift({
+        id: "offer" + (offersData.length + 1),
+        company,
+        title,
+        degree,
+        language,
+        car,
+        receivedDate: "11/12/2026",
+        duplicateDates: existing ? [...existing.duplicateDates, existing.receivedDate] : [],
+        notes
+      });
+
+      e.target.reset();
+      document.getElementById("duplicate-live-warning").classList.add("hidden");
+      renderOffersList();
+      renderPublicOffers();
+      announceAndToast(
+        existing ? "Oferta guardada con aviso de duplicado" : "Nueva oferta registrada",
+        existing ? `Se ha marcado como repetida respecto al ${existing.receivedDate}.` : `Oferta "${title}" añadida correctamente.`,
+        existing ? "⚠️" : "💼"
+      );
+    }
+
+    // Matching Automático (Fase 3)
+    function runSmartMatching() {
+      const selected = document.getElementById("matching-offer-select").value;
+      document.getElementById("matching-confirmation").classList.add("hidden");
+
+      let matched = [];
+      if (selected === "offer1") {
+        document.getElementById("crit-degree").textContent = "Ciclo Superior (Admin / DAW / Sistemas)";
+        document.getElementById("crit-lang").textContent = "Inglés B2 o superior";
+        document.getElementById("crit-car").textContent = "Coche propio: Imprescindible";
+        matched = candidatesData.filter(c => c.status === "En búsqueda" && c.car && c.languages.includes("Inglés B2"));
+      } else if (selected === "offer2") {
+        document.getElementById("crit-degree").textContent = "Administración y Finanzas";
+        document.getElementById("crit-lang").textContent = "Euskera B2";
+        document.getElementById("crit-car").textContent = "Coche: No requerido";
+        matched = candidatesData.filter(c => c.status === "En búsqueda" && c.degree === "Administración y Finanzas" && c.languages.includes("Euskera B2"));
+      } else {
+        document.getElementById("crit-degree").textContent = "Desarrollo de Aplicaciones Web (DAW)";
+        document.getElementById("crit-lang").textContent = "Inglés B2";
+        document.getElementById("crit-car").textContent = "Coche: No requerido";
+        matched = candidatesData.filter(c => c.status === "En búsqueda" && c.degree.includes("DAW"));
+      }
+
+      document.getElementById("matching-results-title").textContent =
+        `${matched.length} perfiles compatibles encontrados automáticamente`;
+
+      const grid = document.getElementById("matching-results-grid");
+      grid.innerHTML = matched.map(c => `
+        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-start justify-between gap-4">
+          <div>
+            <p class="font-bold text-slate-900">${c.name}</p>
+            <p class="text-xs text-slate-600 mt-0.5">${c.degree} · ${c.city}</p>
+            <p class="text-xs text-blue-800 font-medium mt-1">✉️ ${c.email}</p>
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">✓ ${c.languages}</span>
+              ${c.car ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">✓ Coche propio</span>' : ''}
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-900">✓ En búsqueda</span>
+            </div>
+          </div>
+          <button type="button" onclick="openCvModal(${c.id})" class="text-xs font-bold text-blue-800 hover:underline shrink-0">
+            Ver CV
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function sendAutomatedOfferEmails() {
+      const box = document.getElementById("matching-confirmation");
+      const detail = document.getElementById("matching-confirmation-detail");
+      box.classList.remove("hidden");
+      detail.textContent = "Se ha enviado la oferta automáticamente a los correos personales de los perfiles seleccionados y se ha añadido la actuación al fichero XML diario del SEPE.";
+      announceAndToast("Ofertas enviadas automáticamente", "Los correos personales han sido enviados y registrados para el SEPE.", "✉️");
+    }
+
+    // Generador XML SEPE (Diario y Mensual)
+    function setXmlPeriod(period) {
+      currentXmlPeriod = period;
+      const btnDiario = document.getElementById("xml-tab-diario");
+      const btnMensual = document.getElementById("xml-tab-mensual");
+      const label = document.getElementById("btn-download-xml-label");
+
+      if (period === "diario") {
+        btnDiario.className = "px-3 py-1.5 rounded-lg bg-blue-800 text-white";
+        btnMensual.className = "px-3 py-1.5 rounded-lg text-slate-700";
+        label.textContent = "Descargar archivo XML Diario (.xml)";
+      } else {
+        btnMensual.className = "px-3 py-1.5 rounded-lg bg-blue-800 text-white";
+        btnDiario.className = "px-3 py-1.5 rounded-lg text-slate-700";
+        label.textContent = "Descargar archivo XML Mensual (.xml)";
+      }
+      updateXmlPreview();
+    }
+
+    function buildSepeXmlString() {
+      const fecha = currentXmlPeriod === "diario" ? "2026-12-11" : "2026-12";
+      const personasXml = candidatesData.slice(0, 3).map(c => `    <PERSONA_ATENDIDA>
+      <DNI_NIE>${c.dni}</DNI_NIE>
+      <NOMBRE_APELLIDOS>${c.name}</NOMBRE_APELLIDOS>
+      <TITULACION>${c.degree}</TITULACION>
+      <SITUACION_LABORAL>${c.status.toUpperCase()}</SITUACION_LABORAL>
+      <VEHICULO_PROPIO>${c.car ? "S" : "N"}</VEHICULO_PROPIO>
+    </PERSONA_ATENDIDA>`).join("\n");
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<ENVIO_AGENCIA_COLOCACION xmlns="http://www.sepe.es/agencias/esquema">
+  <CABECERA>
+    <CODIGO_AGENCIA>9900000123</CODIGO_AGENCIA>
+    <CENTRO>ARANGOYA FORMACION PARA EL EMPLEO</CENTRO>
+    <TIPO_ENVIO>${currentXmlPeriod.toUpperCase()}</TIPO_ENVIO>
+    <PERIODO>${fecha}</PERIODO>
+    <TOTAL_ACTUACIONES>${candidatesData.length}</TOTAL_ACTUACIONES>
+  </CABECERA>
+  <ACTUACIONES_INTERMEDIACION>
+${personasXml}
+  </ACTUACIONES_INTERMEDIACION>
+</ENVIO_AGENCIA_COLOCACION>`;
+    }
+
+    function updateXmlPreview() {
+      document.getElementById("xml-preview-box").textContent = buildSepeXmlString();
+    }
+
+    function downloadSepeXml(forcedPeriod) {
+      if (forcedPeriod) setXmlPeriod(forcedPeriod);
+      const xmlContent = buildSepeXmlString();
+      const blob = new Blob([xmlContent], { type: "application/xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SEPE_9900000123_${currentXmlPeriod}_2026-12-11.xml`;
+      a.click();
+      URL.revokeObjectURL(url);
+      announceAndToast("Archivo XML descargado", `Fichero listo para subir al registro telemático del SEPE.`, "📥");
+    }
+
+    // Descarga de Memoria Resumen en Word (.doc)
+    function downloadWordSummary() {
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
+        <head><meta charset='utf-8'><title>Memoria Agencia Colocación Arangoya</title></head>
+        <body style="font-family: Arial, sans-serif;">
+          <h1>Memoria Resumen · Agencia de Colocación Arangoya</h1>
+          <p><strong>Código Oficial SEPE:</strong> 9900000123</p>
+          <p><strong>Responsable:</strong> Bea · Área de Formación para el Empleo</p>
+          <hr/>
+          <h2>Resumen de Actividad</h2>
+          <ul>
+            <li>Personas activas en bolsa de empleo: 142</li>
+            <li>Inserciones laborales gestionadas: 28 (Tasa del 68%)</li>
+            <li>Personas que continúan formándose: 34</li>
+          </ul>
+        </body></html>
+      `;
+      const blob = new Blob([htmlDoc], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Memoria_Agencia_Colocacion_Arangoya_2026.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+      announceAndToast("Memoria Word generada", "Se ha descargado el documento resumen .doc.", "📝");
+    }
+
+    // Estadísticas Mensuales / Anuales y exportación PDF
+    function updateStatsChart() {
+      const period = document.getElementById("stats-period-select").value;
+      if (period === "mensual") {
+        document.getElementById("stat-val-trabajo").textContent = "28 personas";
+        document.getElementById("stat-bar-trabajo").style.width = "65%";
+        document.getElementById("stat-val-bolsa").textContent = "142 personas";
+        document.getElementById("stat-bar-bolsa").style.width = "85%";
+        document.getElementById("stat-val-formacion").textContent = "34 personas";
+        document.getElementById("stat-bar-formacion").style.width = "45%";
+      } else {
+        document.getElementById("stat-val-trabajo").textContent = "194 personas";
+        document.getElementById("stat-bar-trabajo").style.width = "78%";
+        document.getElementById("stat-val-bolsa").textContent = "285 personas";
+        document.getElementById("stat-bar-bolsa").style.width = "92%";
+        document.getElementById("stat-val-formacion").textContent = "61 personas";
+        document.getElementById("stat-bar-formacion").style.width = "52%";
+      }
+    }
+
+    function exportStatsPdf() {
+      announceAndToast("Preparando informe PDF", "Se abre el cuadro de impresión para guardar las estadísticas en formato PDF.", "📊");
+      setTimeout(() => window.print(), 400);
+    }
+
+    // Portal Público (Fase 4): Autoinscripción y listado filtrable
+    function handlePublicRegistration(e) {
+      e.preventDefault();
+      const newCand = {
+        id: candidatesData.length + 1,
+        name: document.getElementById("pub-name").value.trim(),
+        dni: document.getElementById("pub-dni").value.trim().toUpperCase(),
+        degree: document.getElementById("pub-degree").value,
+        status: document.getElementById("pub-status").value,
+        email: document.getElementById("pub-email").value.trim(),
+        phone: document.getElementById("pub-phone").value.trim(),
+        city: document.getElementById("pub-city").value.trim(),
+        car: document.getElementById("pub-car").checked,
+        languages: document.getElementById("pub-lang").value.trim() || "Español / Euskera",
+        cvFile: `CV_${document.getElementById("pub-name").value.trim().replace(/\s+/g, "_")}.pdf`,
+        summary: "Persona inscrita voluntariamente a través del Portal Público de Empleo de Arangoya.",
+        experience: "Currículum adjuntado durante el proceso de alta en la bolsa."
+      };
+
+      candidatesData.unshift(newCand);
+      renderCandidatesTable();
+      updateXmlPreview();
+      e.target.reset();
+      announceAndToast("Inscripción completada", `${newCand.name} ya aparece en Candidaturas con su correo personal y CV.`, "🎉");
+    }
+
+    function renderPublicOffers() {
+      const deg = document.getElementById("portal-filter-degree").value;
+      const lang = document.getElementById("portal-filter-lang").value;
+
+      const filtered = offersData.filter(o => {
+        const matchDeg = !deg || o.degree === deg;
+        const matchLang = !lang || o.language === lang;
+        return matchDeg && matchLang;
+      });
+
+      const list = document.getElementById("portal-offers-list");
+      list.innerHTML = filtered.map(o => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-slate-900">${o.title}</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">${o.degree}</span>
+          </div>
+          <p class="text-xs text-slate-600">Sector / Empresa colaboradora · Idioma: <strong>${o.language}</strong> · Coche: <strong>${o.car ? "Requerido" : "No necesario"}</strong></p>
+          <div class="pt-1 flex justify-end">
+            <button type="button" onclick="announceAndToast('Interés registrado', 'Bea recibirá tu solicitud para la oferta: ${o.title}.', '📩')"
+              class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold">
+              Postularme a esta oferta
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Manual de Usuario Modal
+    function openManualModal() {
+      document.getElementById("manual-modal").classList.remove("hidden");
+    }
+    function closeManualModal() {
+      document.getElementById("manual-modal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
